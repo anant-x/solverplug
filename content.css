@@ -1,0 +1,135 @@
+/* SolverPlug styles on the form page itself. */
+
+/* The bundled font for the floating assistant and answer notes (Macs use the system font first). */
+@font-face {
+  font-family: 'SolverPlug Inter';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Questions SolverPlug left for you (personal info, unsupported types, or no confident match). */
+.sp-needs-you {
+  outline: 2px solid rgba(255, 149, 0, 0.65) !important;
+  outline-offset: 5px;
+  border-radius: 12px;
+  animation: sp-glow 1.6s cubic-bezier(0.32, 0.72, 0, 1) 1;
+}
+
+/* The answer SolverPlug picked, shown under the question as a soft capsule. */
+.sp-answer-note {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0 2px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(0, 122, 255, 0.09);
+  color: #0060c7;
+  font: 500 12.5px/1.45 -apple-system, BlinkMacSystemFont, 'SolverPlug Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  white-space: pre-line;
+  -webkit-font-smoothing: antialiased;
+  animation: sp-note-in 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  position: relative;
+}
+
+/* Hover an answer to see why it was picked, in a small glass card. */
+.sp-answer-note[data-why] {
+  cursor: help;
+}
+
+.sp-answer-note[data-why]::after {
+  content: attr(data-why);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 2147483000;
+  width: max-content;
+  max-width: min(340px, 80vw);
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: rgba(28, 28, 30, 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 12px 30px -8px rgba(0, 0, 0, 0.4),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 450 12.5px/1.4 -apple-system, BlinkMacSystemFont, 'SolverPlug Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  transform-origin: 14px 100%;
+  transition:
+    opacity 0.18s ease,
+    transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.sp-answer-note[data-why]:hover::after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+/* A question the assistant or popup just jumped to: one soft blue ripple. */
+.sp-flash {
+  border-radius: 12px;
+  animation: sp-flash 1.5s cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+
+@keyframes sp-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.5);
+  }
+  30% {
+    box-shadow: 0 0 0 8px rgba(0, 122, 255, 0.22);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(0, 122, 255, 0);
+  }
+}
+
+/* Something to do by hand, e.g. the order to drag a ranking question into, or a guess to check. */
+.sp-answer-note.sp-hint {
+  background: rgba(255, 149, 0, 0.13);
+  color: #a85600;
+}
+
+@keyframes sp-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+@keyframes sp-glow {
+  0% {
+    outline-color: rgba(255, 149, 0, 0);
+  }
+  40% {
+    outline-color: rgba(255, 149, 0, 0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-answer-note,
+  .sp-needs-you,
+  .sp-flash {
+    animation: none !important;
+  }
+
+  .sp-answer-note[data-why]::after {
+    transition: none;
+  }
+}
+
+.sp-answer-note[data-why]:focus-visible { outline: 2px solid #566bc6; outline-offset: 2px; }
+.sp-answer-note[data-why]:focus-visible::after { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  .sp-answer-note { background: #303d60; color: #e1eaff; }
+  .sp-answer-note.sp-hint { background: #514129; color: #ffe2b4; }
+}
