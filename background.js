@@ -161,8 +161,15 @@ async function readImage(msg, sender, type = 'ocr') {
   await ensureOffscreen();
   const job = { target: 'offscreen', type, table: !!msg.table };
   if (msg.capture) {
-    if (!sender.tab) throw new Error('no tab to capture');
-    job.dataUrl = await chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: 'png' });
+    const tab = sender.tab;
+    if (tab?.id == null) throw new Error('no tab to capture');
+    const captureFormTab = async () => {
+      const [active] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
+      return active?.id === tab.id && active.url === tab.url;
+    };
+    if (!await captureFormTab()) throw new Error('form tab is no longer active');
+    job.dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+    if (!await captureFormTab()) throw new Error('form tab changed during capture');
     job.crop = msg.capture;
   } else if (msg.dataUrl) {
     job.dataUrl = msg.dataUrl;

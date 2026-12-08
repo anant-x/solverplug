@@ -32,12 +32,16 @@ async function loadBlob(msg) {
   if (msg.dataUrl) return (await fetch(msg.dataUrl)).blob();
   let res;
   try {
-    res = await fetch(msg.src, { credentials: 'include' });
+    const url = new URL(msg.src);
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('invalid image URL');
+    res = await fetch(url.href, { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' });
   } catch {
     throw new Error('fetch-failed');
   }
   if (!res.ok) throw new Error(`download failed (http ${res.status})`);
-  return res.blob();
+  const blob = await res.blob();
+  if (!blob.type.startsWith('image/')) throw new Error('not an image');
+  return blob;
 }
 
 // Crops (for screenshots) and upscales small images, which makes OCR a lot more accurate.
