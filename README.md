@@ -6,13 +6,17 @@ Written answers come out short, in lowercase, with no punctuation and slightly m
 
 > because of rayleigh scattering shorter blue wavelengths get scattered way more by air molecules so thats what we see
 
-## Install
+## Install from GitHub
 
-1. Download and unzip the SolverPlug release.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick the extracted `SolverPlug` folder containing `manifest.json`.
-4. Pin the extension and click its icon. For general questions, open **Settings**, paste your DeepSeek key, and choose **Check key**.
-5. Refresh any form tabs that were already open.
+1. On the [SolverPlug repository](https://github.com/anant-x/solverplug), choose **Code → Download ZIP** and extract it. If you already use Git, you can clone the repo instead. You’ll need access to the private repository.
+2. In desktop Chrome, open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`, not the ZIP. Keep that folder on disk while the extension is installed.
+4. Pin **SolverPlug** from Chrome’s Extensions menu. For model-assisted answers, open **Settings**, enter your own DeepSeek API key, and click **Check key**. The local cost-table calculator works without a key.
+5. Refresh any Google Forms or Microsoft Forms tabs that were already open.
+
+**First run:** Try **Fill This Page** on a practice form you own or have permission to automate. Review the suggested answers. SolverPlug does not submit forms. When model assistance is enabled, relevant form questions and images may be sent to DeepSeek; avoid using it with sensitive forms unless you’re allowed to share that data.
+
+**Update an unpacked install:** Replace the files in the same folder with the latest copy, click **Reload** on SolverPlug’s card at `chrome://extensions`, then refresh the form tab.
 
 ## Use
 
