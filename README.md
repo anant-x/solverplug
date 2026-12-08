@@ -1,14 +1,10 @@
 # SolverPlug
 
-A Chrome extension that fills **Google Forms** and **Microsoft Forms** with **DeepSeek**: quizzes, surveys, feedback and rating forms. It handles multiple choice, checkboxes, dropdowns, linear scales, **star / heart ratings**, **Likert and NPS** scales, grids, **ranking (drag-to-order)**, **dates, times and durations**, number boxes, short answers and paragraphs, and it can see **pictures, graphs and diagrams** and read **formulas**. Economics cost tables are also checked locally, without a key.
-
-Written answers come out short, in lowercase, with no punctuation and slightly messy, like:
-
-> because of rayleigh scattering shorter blue wavelengths get scattered way more by air molecules so thats what we see
+SolverPlug is a Chrome extension for reviewing and filling supported Google Forms and Microsoft Forms. It can check economics cost tables locally and optionally use DeepSeek to suggest answers for other questions. It leaves submission to you.
 
 ## Install from GitHub
 
-1. On the [SolverPlug repository](https://github.com/anant-x/solverplug), choose **Code → Download ZIP** and extract it. If you already use Git, you can clone the repo instead. You’ll need access to the private repository.
+1. On the [SolverPlug repository](https://github.com/anant-x/solverplug), choose **Code → Download ZIP** and extract it. If you already use Git, you can clone the repo instead.
 2. In desktop Chrome, open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`, not the ZIP. Keep that folder on disk while the extension is installed.
 4. Pin **SolverPlug** from Chrome’s Extensions menu. For model-assisted answers, open **Settings**, enter your own DeepSeek API key, and click **Check key**. The local cost-table calculator works without a key.
@@ -139,6 +135,16 @@ The three switches you'll change most are on the popup's main screen under **Pag
 - **"No form on this tab"**: refresh the form page (needed after installing or updating the extension).
 - **Questions not detected / wrong count**: click **Copy page diagnostics** at the bottom of the popup. It copies a summary of the page structure that can be used to fix detection.
 - **401 / 402 errors**: the key is wrong, or the DeepSeek account has no balance.
+
+## Development checks
+
+This is a Manifest V3 extension with no build step. From the repository root, run the included Node.js tests:
+
+```bash
+node --test tests/*.test.cjs
+```
+
+The tests cover cost-table arithmetic, cell editing, and review behavior. For a browser smoke test, reload the unpacked extension and open a practice form you control; check that the popup recognizes it and that filling leaves submission untouched.
 
 ## Files
 
